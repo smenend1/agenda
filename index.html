@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor Escolar PWA</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f28c6b" />
+
+  <!-- SheetJS / XLSX per exportar a Excel -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+  <!-- html2pdf.js per exportar a PDF -->
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Gestor Escolar</h1>
+      <p>Control de cursos, alumnes, notes, mitjanes ponderades i exportacions.</p>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <section class="toolbar" aria-label="Eines principals">
+      <div class="field-group">
+        <label for="courseSelect">Curs</label>
+        <select id="courseSelect">
+          <option value="matematicas_3eso">Matemàtiques 3r ESO</option>
+          <option value="tecnologia_2eso">Tecnologia 2n ESO</option>
+          <option value="tecnologia_4eso">Tecnologia 4t ESO</option>
+          <option value="robotica_3eso">Robòtica 3r ESO</option>
+        </select>
+      </div>
+
+      <div class="button-group">
+        <button id="addStudentBtn" class="btn primary">Afegir alumne</button>
+
+        <label class="btn secondary file-label">
+          Importar alumnes CSV
+          <input id="csvInput" type="file" accept=".csv,text/csv" hidden />
+        </label>
+
+        <button id="addColumnBtn" class="btn secondary">Afegir avaluació</button>
+        <button id="exportExcelBtn" class="btn success">Exportar a Excel</button>
+        <button id="exportPdfBtn" class="btn danger">Exportar a PDF</button>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <strong>Format CSV acceptat:</strong>
+      <span>Una línia per alumne. Exemple: <code>Laura Garcia</code> o <code>Laura,Garcia</code>.</span>
+    </section>
+
+    <section id="printArea" class="table-card">
+      <div class="table-title">
+        <h2 id="courseTitle">Matemàtiques 3r ESO</h2>
+        <p id="summaryText">0 alumnes registrats</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="gradesTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+:root {
+  --bg: #fff7ed;
+  --surface: #fffaf4;
+  --surface-strong: #ffe8d6;
+  --primary: #f28c6b;
+  --primary-dark: #d96b4c;
+  --secondary: #f5b971;
+  --success: #79a86b;
+  --danger: #d97777;
+  --text: #3f2f29;
+  --muted: #7a665e;
+  --border: #f0d5c3;
+  --zebra: #fff1e4;
+  --shadow: 0 12px 30px rgba(121, 74, 45, 0.12);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, #ffe1c7 0, transparent 35%),
+    var(--bg);
+  color: var(--text);
+}
+
+.app-header {
+  padding: 2rem;
+  background: linear-gradient(135deg, #f28c6b, #f5b971);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.app-header p {
+  margin: 0.5rem 0 0;
+  opacity: 0.95;
+}
+
+.app-container {
+  width: min(1400px, calc(100% - 2rem));
+  margin: 1.5rem auto 3rem;
+}
+
+.toolbar,
+.info-card,
+.table-card {
+  background: rgba(255, 250, 244, 0.95);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.toolbar {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: end;
+  padding: 1rem;
+  flex-wrap: wrap;
+}
+
+.field-group {
+  display: grid;
+  gap: 0.4rem;
+}
+
+label {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+select,
+input {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+select:focus,
+input:focus {
+  outline: 3px solid rgba(242, 140, 107, 0.25);
+}
+
+.button-group {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.15s ease, filter 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.97);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.primary {
+  background: var(--primary);
+}
+
+.secondary {
+  background: var(--secondary);
+}
+
+.success {
+  background: var(--success);
+}
+
+.danger {
+  background: var(--danger);
+}
+
+.file-label {
+  cursor: pointer;
+}
+
+.info-card {
+  margin-top: 1rem;
+  padding: 1rem;
+  color: var(--muted);
+}
+
+.info-card code {
+  background: var(--surface-strong);
+  padding: 0.15rem 0.35rem;
+  border-radius: 6px;
+}
+
+.table-card {
+  margin-top: 1rem;
+  padding: 1rem;
+}
+
+.table-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+
+.table-title h2,
+.table-title p {
+  margin: 0;
+}
+
+.table-title p {
+  color: var(--muted);
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 980px;
+  width: 100%;
+  background: #fff;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: 0.55rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+th {
+  background: var(--surface-strong);
+  font-size: 0.9rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--zebra);
+}
+
+tbody tr:hover {
+  background: #ffe5d2;
+}
+
+.sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 6;
+  background: inherit;
+  min-width: 220px;
+  max-width: 260px;
+  text-align: left;
+  font-weight: 800;
+}
+
+thead .sticky-col {
+  z-index: 8;
+  background: var(--surface-strong);
+}
+
+.student-name-input {
+  width: 100%;
+  font-weight: 700;
+}
+
+.grade-input,
+.weight-input {
+  width: 80px;
+  text-align: center;
+}
+
+.result-cell {
+  font-weight: 900;
+}
+
+.qualitative {
+  display: inline-block;
+  min-width: 42px;
+  padding: 0.25rem 0.45rem;
+  border-radius: 999px;
+  background: #ffe0d2;
+  font-weight: 900;
+}
+
+.delete-btn {
+  border: none;
+  background: #fbe0df;
+  color: #9f3b3b;
+  border-radius: 999px;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.delete-btn:hover {
+  background: #f7c7c4;
+}
+
+@media (max-width: 760px) {
+  .app-header {
+    padding: 1.4rem;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+
+  .field-group,
+  .button-group,
+  .btn,
+  select {
+    width: 100%;
+  }
+
+  .table-title {
+    flex-direction: column;
+  }
+
+  th,
+  td {
+    padding: 0.45rem;
+  }
+
+  .sticky-col {
+    min-width: 180px;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .app-header,
+  .toolbar,
+  .info-card,
+  .delete-btn {
+    display: none !important;
+  }
+
+  .table-card {
+    box-shadow: none;
+    border: none;
+  }
+
+  .table-wrapper {
+    overflow: visible;
+  }
+}
